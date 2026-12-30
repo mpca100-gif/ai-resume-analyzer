@@ -34,3 +34,25 @@ For the full distributed setup, run Redis, PostgreSQL and a Celery worker alongs
 
 ## Notes
 `main.py` contains a small, runnable FastAPI implementation of the API surface with in-memory storage and a hybrid BM25-style + dense-style scoring demo. No API keys, passwords or personal data are included.
+
+## Wired Frontend + Real Backend
+
+The `index.html` frontend (vanilla JS) is wired to the real FastAPI backend in `backend/` (SQLite storage). When the backend is reachable the UI shows a **LIVE BACKEND** badge; otherwise it falls back to simulated/demo data.
+
+### Tech Stack (wired version)
+- FastAPI + Uvicorn (Python) backend in `backend/`
+- SQLite database (`backend/database.py`)
+- Vanilla JS frontend (`index.html`)
+- Tests: `backend/test_api.py`
+
+### Run Instructions
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --port 8001
+```
+Then open `index.html` in your browser. The **LIVE BACKEND** badge confirms the frontend is talking to the backend on port 8001.
+
+### Main Endpoints
+- `POST /api/resumes` — submit a resume for analysis
+- `GET /api/resumes` — list analysed resumes
